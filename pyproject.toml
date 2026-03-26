@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75.8.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "money-cache"
+version = "0.1.0"
+description = "Single-user reward automation control plane and local runner"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+  { name = "songbae" }
+]
+dependencies = [
+  "alembic>=1.14.0",
+  "beautifulsoup4>=4.12.3",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "jinja2>=3.1.4",
+  "playwright>=1.51.0",
+  "pydantic-settings>=2.8.0",
+  "python-multipart>=0.0.20",
+  "sqlalchemy>=2.0.38",
+  "typer>=0.15.1",
+  "uvicorn>=0.34.0",
+]
+
+[project.optional-dependencies]
+android = []
+dev = [
+  "pytest>=8.3.4",
+  "pytest-asyncio>=0.25.3",
+]
+
+[project.scripts]
+money-cache = "money_cache.cli:app"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["src", "."]

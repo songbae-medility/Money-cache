@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ title }}</h1>
+    <p>후보 이벤트와 자동화 상태를 검토하는 단일 운영자 대시보드입니다.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>피드</th>
+          <th>플랫폼</th>
+          <th>이벤트</th>
+          <th>상태</th>
+          <th>승인</th>
+          <th>패턴</th>
+          <th>출처</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.feed_name }}</td>
+            <td>{{ row.platform }}</td>
+            <td>{{ row.title }}</td>
+            <td><span class="badge">{{ row.state }}</span></td>
+            <td>{{ row.approval }}</td>
+            <td>{{ row.pattern }}</td>
+            <td>{{ "공식" if row.official else "수동" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>Devices</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>이름</th>
+          <th>종류</th>
+          <th>ADB Serial</th>
+          <th>Backend</th>
+          <th>USB Ready</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for device in devices %}
+          <tr>
+            <td>{{ device.name }}</td>
+            <td>{{ device.device_kind }}</td>
+            <td>{{ device.adb_serial or "-" }}</td>
+            <td>{{ device.control_backend or "-" }}</td>
+            <td>{{ device.usb_debugging_ready }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>Approved Patterns</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>이름</th>
+          <th>플랫폼</th>
+          <th>앱 패키지</th>
+          <th>Fingerprint</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pattern in patterns %}
+          <tr>
+            <td>{{ pattern.name }}</td>
+            <td>{{ pattern.platform_slug }}</td>
+            <td>{{ pattern.app_package }}</td>
+            <td>{{ pattern.fingerprint }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
